@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIN Checker — decode Indian company &amp; LLP numbers</title>
+  <meta name="description" content="Paste a list of Indian CINs and LLPINs and instantly see whether each is valid, and what it means — company or LLP, listed or unlisted, state, year and type." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232d4cdb'/%3E%3Ctext x='50' y='68' font-size='54' font-family='monospace' font-weight='700' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the checker</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-name">CIN&nbsp;Checker</span>
+      </div>
+      <a class="header-link" href="#how" >How it reads a number</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <h1>Check Indian company &amp; LLP numbers in one paste.</h1>
+      <p class="lede">
+        Paste any list of <strong>CIN</strong>s and <strong>LLPIN</strong>s, one per line.
+        You get back, for each one, whether it is valid — and if not, exactly what is wrong —
+        plus what it tells you: company or LLP, listed or unlisted, the state, the year of
+        incorporation and the type of company.
+      </p>
+    </section>
+
+    <section class="wrap checker" aria-labelledby="checker-title">
+      <h2 id="checker-title" class="sr-only">The checker</h2>
+      <div class="input-card">
+        <div class="input-head">
+          <label for="input">Numbers to check</label>
+          <span class="count" id="line-count" aria-live="polite"></span>
+        </div>
+        <textarea
+          id="input"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="characters"
+          placeholder="L17110MH1973PLC019786&#10;U72900KA2015PTC082988&#10;AAB-1234"
+          aria-describedby="input-help"></textarea>
+        <p id="input-help" class="input-help">One number per line. Spaces and lower-case are fine — they're cleaned up for you.</p>
+        <div class="actions">
+          <button id="check" class="btn btn-primary" type="button">Check numbers</button>
+          <button id="sample" class="btn btn-ghost" type="button">Try an example</button>
+          <button id="clear" class="btn btn-ghost" type="button" hidden>Clear</button>
+        </div>
+      </div>
+
+      <div class="results" id="results" aria-live="polite"></div>
+    </section>
+
+    <section class="wrap how" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How a CIN is read</h2>
+      <p class="how-intro">
+        A Corporate Identity Number is 21 characters. Each part carries a specific meaning —
+        this tool splits it up exactly the way the Ministry of Corporate Affairs lays it out.
+      </p>
+      <div class="legend" id="legend" aria-hidden="true"></div>
+      <p class="how-note">
+        An LLP is different: its number (an <strong>LLPIN</strong>) is shorter, like
+        <code>AAB-1234</code> — three letters, a dash, and a number.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Runs entirely in your browser. Nothing you paste is sent anywhere or stored.</p>
+      <p class="footer-sub">A tool for reading company identifiers. It does not look companies up in any live register, so it cannot confirm a number truly exists — only whether it is well-formed and what it encodes.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
