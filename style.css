@@ -31,8 +31,10 @@
   --seg-reg:  #5b6270;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+/* Dark palette — applied whenever <html> carries data-theme="dark".
+   The inline script in index.html sets data-theme before first paint,
+   from the saved choice or, failing that, the system setting. */
+:root[data-theme="dark"] {
     --ink: #eef0f8;
     --ink-soft: #b4b9cc;
     --ink-faint: #878da6;
@@ -56,7 +58,6 @@
     --seg-year: #e9a24e;
     --seg-type: #46c98a;
     --seg-reg:  #9aa0b4;
-  }
 }
 
 /* ---------- Base ---------- */
@@ -95,6 +96,20 @@ body {
 .brand-name { font-size: 17px; letter-spacing: -.01em; }
 .header-link { color: var(--ink-soft); text-decoration: none; font-size: 14px; font-weight: 500; }
 .header-link:hover { color: var(--brand); }
+.header-actions { display: flex; align-items: center; gap: 16px; }
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 7px;
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-soft);
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 12px 6px 10px; cursor: pointer; transition: color .15s, border-color .15s, background .15s;
+}
+.theme-toggle:hover { color: var(--brand); border-color: var(--brand); }
+.theme-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.theme-toggle svg { display: block; }
+/* Show the moon in light mode (click → dark), the sun in dark mode (click → light). */
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 54px 20px 20px; }
